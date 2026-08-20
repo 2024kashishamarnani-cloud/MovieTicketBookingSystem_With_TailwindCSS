@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineBook - Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .marquee { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+  </style>
+</head>
+<body class="bg-[#0B0B10] min-h-screen text-[#F5EFE6]">
+
+  <nav class="sticky top-0 z-50 backdrop-blur-xl bg-[#0B0B10]/90 border-b border-white/5">
+    <div class="w-full px-8 py-3.5 flex items-center justify-between gap-6">
+      <a href="index.html" class="marquee text-2xl tracking-wider shrink-0">CINE<span class="text-[#F2B84B]">BOOK</span></a>
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-[#8B879C] mx-auto">
+        <a href="index.html" class="hover:text-[#F5EFE6] transition">Home</a>
+        <a href="#" class="hover:text-[#F5EFE6] transition">Now Showing</a>
+        <a href="#" class="hover:text-[#F5EFE6] transition">Upcoming</a>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="login.html" class="text-sm font-semibold text-[#8B879C] hover:text-[#F5EFE6] transition">Login</a>
+        <a href="dashboard.html" class="px-4 py-2 rounded-full bg-[#F2B84B] text-[#0B0B10] text-sm font-bold hover:bg-[#f7c869] transition">Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Backdrop -->
+  <div class="relative w-full h-[320px] overflow-hidden">
+    <img id="backdrop" class="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-35" src="" />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B10] via-[#0B0B10]/70 to-[#0B0B10]/40"></div>
+  </div>
+
+  <!-- Details -->
+  <div class="max-w-[1100px] mx-auto px-8 -mt-40 relative pb-20">
+    <div class="flex flex-col md:flex-row gap-8">
+      <img id="poster" class="w-48 h-72 object-cover rounded-2xl shadow-2xl ring-1 ring-white/10 shrink-0" src="" />
+
+      <div class="pt-2">
+        <h1 id="title" class="marquee text-5xl mb-2"></h1>
+        <p id="meta" class="mono text-sm text-[#d8d4e6] mb-4"></p>
+        <p id="desc" class="text-[#8B879C] max-w-xl mb-8"></p>
+
+        <div class="bg-[#16151C] rounded-2xl p-6 ring-1 ring-white/5 max-w-xl">
+          <p class="text-xs font-bold tracking-wide text-[#8B879C] mb-3">📍 PVR PHOENIX · SELECT A SHOWTIME</p>
+          <div id="showtimes" class="flex flex-wrap gap-3 mb-6"></div>
+          <a href="login.html" class="block text-center w-full bg-gradient-to-r from-[#F2B84B] to-[#E63950] text-[#0B0B10] py-3 rounded-full font-extrabold text-sm hover:scale-[1.02] transition">BOOK TICKETS</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/src/movies.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const movie = movies.find(m => m.id === id) || movies[0];
+
+    document.getElementById("backdrop").src = movie.poster;
+    document.getElementById("poster").src = movie.poster;
+    document.getElementById("title").textContent = movie.title;
+    document.getElementById("meta").textContent = `⭐ ${movie.rating}/10 · ${movie.votes} Votes · ${movie.duration} · ${movie.language}`;
+    document.getElementById("desc").textContent = movie.description;
+
+    const times = ["10:00 AM", "1:15 PM", "4:30 PM", "7:45 PM", "10:50 PM"];
+    let selected = times[2];
+
+    function renderTimes() {
+      document.getElementById("showtimes").innerHTML = times.map(t => `
+        <button onclick="selectTime('${t}')" class="px-4 py-2 rounded-lg text-sm font-semibold transition ${t === selected ? 'bg-[#F2B84B] text-[#0B0B10]' : 'bg-[#0B0B10] ring-1 ring-white/10 text-[#F5EFE6] hover:ring-[#F2B84B]/50'}">${t}</button>
+      `).join("");
+    }
+    function selectTime(t) { selected = t; renderTimes(); }
+    renderTimes();
+  </script>
+</body>
+</html>
